@@ -46,7 +46,7 @@ let currentIndex = 0;
 // Open modal when clicking a card
 cards.forEach(card => {
     card.addEventListener('click', () => {
-        const media = card.getAttribute('data-media');
+        let media = card.getAttribute('data-media') || card.getAttribute('data-images') || card.getAttribute('data-image');
         if (!media) return;
 
         currentMedia = media.split(',').map(m => m.trim());
